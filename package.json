@@ -1,0 +1,75 @@
+{
+  "name": "bitfacet",
+  "version": "0.1.0",
+  "description": "Browser-side catalog filtering with bitmaps, facet counts, and Web Workers.",
+  "keywords": [
+    "faceted search",
+    "facets",
+    "filter",
+    "bitset",
+    "catalog",
+    "search",
+    "web worker",
+    "columnar"
+  ],
+  "author": "Amrik Malhans",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./encode": {
+      "types": "./dist/encode.d.ts",
+      "default": "./dist/encode.js"
+    },
+    "./worker": {
+      "types": "./dist/worker.d.ts",
+      "default": "./dist/worker.js"
+    },
+    "./naive": {
+      "types": "./dist/naive.d.ts",
+      "default": "./dist/naive.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node --input-type=module -e \"import {rmSync} from 'node:fs'; rmSync('dist', {recursive:true, force:true})\" && tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "bench": "node bench/bench.ts",
+    "prepare": "pnpm run build",
+    "prepublishOnly": "pnpm check",
+    "lint": "oxlint --deny-warnings src test bench examples",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && publint --strict"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "oxlint": "1.95.0",
+    "publint": "0.3.25",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amrikmalhans/bitfacet-js.git"
+  },
+  "homepage": "https://github.com/amrikmalhans/bitfacet-js#readme",
+  "bugs": {
+    "url": "https://github.com/amrikmalhans/bitfacet-js/issues"
+  }
+}
